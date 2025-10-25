@@ -1,0 +1,137 @@
+@model ContractClaimSystem.Models.ClaimViewModel
+
+@{
+    ViewData["Title"] = $"Claim #{Model.Id} Details";
+}
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="bi bi-file-earmark-text"></i> Claim #@Model.Id</h1>
+            <p class="text-muted mb-0">Detailed information about your claim</p>
+        </div>
+        <span class="badge status-@Model.Status.ToString().ToLower()" style="font-size: 1.2rem;">
+            @Model.Status
+        </span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Claim Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Lecturer:</div>
+                    <div class="col-sm-8">@Model.LecturerName</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Hours Worked:</div>
+                    <div class="col-sm-8">@Model.HoursWorked hours</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Hourly Rate:</div>
+                    <div class="col-sm-8">R @Model.HourlyRate</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Total Amount:</div>
+                    <div class="col-sm-8">
+                        <span class="text-primary fs-5 fw-bold">
+                            R @Model.TotalAmount.ToString("N2")
+                        </span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.AdditionalNotes))
+                {
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Notes:</div>
+                    <div class="col-sm-8">@Model.AdditionalNotes</div>
+                </div>
+                }
+
+                @if (Model.DocumentFileName != null)
+                {
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Document:</div>
+                    <div class="col-sm-8">
+                        <a href="@Model.DocumentPath" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-download"></i> @Model.DocumentFileName
+                        </a>
+                        <small class="d-block text-muted mt-1">
+                            Size: @((Model.DocumentSize / 1024.0).ToString("N2")) KB
+                        </small>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Timeline</h5>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <strong>Submitted</strong>
+                        </div>
+                        <small class="text-muted ms-4">
+                            @Model.SubmittedDate.ToString("dd MMM yyyy, HH:mm")
+                        </small>
+                    </div>
+
+                    @if (Model.Status == ClaimsManagementSystem.Models.ClaimStatus.Pending)
+                    {
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-hourglass-split text-warning me-2"></i>
+                            <strong>Pending Review</strong>
+                        </div>
+                        <small class="text-muted ms-4">
+                            Awaiting approval from coordinator or manager
+                        </small>
+                    </div>
+                    }
+                    else if (Model.Status == ClaimsManagementSystem.Models.ClaimStatus.Approved)
+                    {
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <strong>Approved</strong>
+                        </div>
+                        <small class="text-muted ms-4">
+                            @Model.ProcessedDate?.ToString("dd MMM yyyy, HH:mm")<br>
+                            By: @Model.ProcessedBy
+                        </small>
+                    </div>
+                    }
+                    else if (Model.Status == ClaimsManagementSystem.Models.ClaimStatus.Rejected)
+                    {
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-x-circle-fill text-danger me-2"></i>
+                            <strong>Rejected</strong>
+                        </div>
+                        <small class="text-muted ms-4">
+                            @Model.ProcessedDate?.ToString("dd MMM yyyy, HH:mm")<br>
+                            By: @Model.ProcessedBy<br>
+                            Reason: @Model.RejectionReason
+                        </small>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <a href="/Claims/MyClaims" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-arrow-left"></i> Back to My Claims
+        </a>
+    </div>
+</div>

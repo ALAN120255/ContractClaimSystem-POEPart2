@@ -1,0 +1,116 @@
+@model ContractClaimSystem.Models.Claim
+
+@{
+    ViewData["Title"] = $"Review Claim #{Model.Id}";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-clipboard-check"></i> Review Claim #@Model.Id</h1>
+    <p class="text-muted mb-0">Carefully review the claim details before making a decision</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text"></i> Claim Details</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td class="fw-bold" style="width: 200px;">Lecturer:</td>
+                        <td>@Model.LecturerName (@Model.LecturerId)</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Submitted Date:</td>
+                        <td>@Model.SubmittedDate.ToString("dd MMMM yyyy, HH:mm")</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Hours Worked:</td>
+                        <td>@Model.HoursWorked hours</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Hourly Rate:</td>
+                        <td>R @Model.HourlyRate</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">Total Amount:</td>
+                        <td>
+                            <span class="badge bg-primary fs-6">
+                                R @Model.TotalAmount.ToString("N2")
+                            </span>
+                        </td>
+                    </tr>
+                    @if (!string.IsNullOrEmpty(Model.AdditionalNotes))
+                    {
+                    <tr>
+                        <td class="fw-bold align-top">Additional Notes:</td>
+                        <td>
+                            <div class="alert alert-light mb-0">
+                                @Model.AdditionalNotes
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    @if (Model.DocumentFileName != null)
+                    {
+                    <tr>
+                        <td class="fw-bold">Supporting Document:</td>
+                        <td>
+                            <a href="@Model.DocumentPath" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-download"></i> @Model.DocumentFileName
+                            </a>
+                        </td>
+                    </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check-circle"></i> Approve Claim</h5>
+            </div>
+            <div class="card-body">
+                <p>This claim appears valid and can be approved for payment.</p>
+                <form asp-action="Approve" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="claimId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-success w-100"
+                            onclick="return confirm('Are you sure you want to approve this claim?');">
+                        <i class="bi bi-check-lg"></i> Approve Claim
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-x-circle"></i> Reject Claim</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Reject" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ClaimId" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label for="RejectionReason" class="form-label">Reason for Rejection *</label>
+                        <textarea name="RejectionReason" id="RejectionReason" class="form-control"
+                                  rows="4" required placeholder="Please provide a reason..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100"
+                            onclick="return confirm('Are you sure you want to reject this claim?');">
+                        <i class="bi bi-x-lg"></i> Reject Claim
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <a href="/Approval/Index" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-arrow-left"></i> Back to Pending Claims
+        </a>
+    </div>
+</div>

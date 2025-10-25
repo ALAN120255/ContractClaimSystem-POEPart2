@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="page-header text-center">
+    <h1 class="display-4"><i class="bi bi-briefcase"></i> Welcome to Claims Management System</h1>
+    <p class="lead text-muted">Streamline your academic claims submission and approval process</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <i class="bi bi-person-circle" style="font-size: 4rem; color: var(--secondary-color);"></i>
+                </div>
+                <h3 class="card-title">For Lecturers</h3>
+                <p class="card-text text-muted mb-4">
+                    Submit claims for hours worked, track claim status, and upload supporting documents easily.
+                </p>
+                <div class="d-grid gap-2">
+                    <a href="/Claims/Submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-plus-circle"></i> Submit New Claim
+                    </a>
+                    <a href="/Claims/MyClaims" class="btn btn-outline-primary">
+                        <i class="bi bi-list-ul"></i> View My Claims
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <i class="bi bi-shield-check" style="font-size: 4rem; color: var(--success-color);"></i>
+                </div>
+                <h3 class="card-title">For Coordinators & Managers</h3>
+                <p class="card-text text-muted mb-4">
+                    Review, approve, or reject submitted claims with a transparent approval workflow.
+                </p>
+                <div class="d-grid gap-2">
+                    <a href="/Approval/Index" class="btn btn-success btn-lg">
+                        <i class="bi bi-check-circle"></i> Review Pending Claims
+                    </a>
+                    <a href="/Approval/AllClaims" class="btn btn-outline-success">
+                        <i class="bi bi-folder"></i> View All Claims
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h4 class="card-title mb-4">
+                    <i class="bi bi-info-circle"></i> System Features
+                </h4>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-lightning-charge-fill text-primary me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h6>Quick Submission</h6>
+                                <small class="text-muted">Submit claims instantly with an intuitive form</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-file-earmark-arrow-up text-success me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h6>Document Upload</h6>
+                                <small class="text-muted">Attach supporting documents (PDF, DOCX, XLSX)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-eye-fill text-info me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h6>Real-time Tracking</h6>
+                                <small class="text-muted">Track claim status from submission to approval</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-shield-lock-fill text-warning me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h6>Secure & Reliable</h6>
+                                <small class="text-muted">Your data is safe with error handling</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 mb-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5 class="alert-heading">
+                <i class="bi bi-question-circle"></i> How It Works
+            </h5>
+            <hr>
+            <div class="row">
+                <div class="col-md-4">
+                    <h6><span class="badge bg-primary">1</span> Submit</h6>
+                    <p class="mb-0">Lecturers submit claims with hours worked, hourly rate, and supporting documents.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6><span class="badge bg-primary">2</span> Review</h6>
+                    <p class="mb-0">Programme Coordinators and Academic Managers review and verify the claims.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6><span class="badge bg-primary">3</span> Approve</h6>
+                    <p class="mb-0">Claims are approved or rejected with feedback provided to lecturers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

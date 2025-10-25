@@ -1,0 +1,130 @@
+@model ContractClaimSystem.Models.ClaimViewModel
+
+@{
+    ViewData["Title"] = "Submit New Claim";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-file-earmark-plus"></i> Submit New Claim</h1>
+    <p class="text-muted mb-0">Fill in the details below to submit your claim for approval</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form asp-action="Submit" method="post" enctype="multipart/form-data" id="claimForm">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-4">
+                        <label asp-for="HoursWorked" class="form-label">
+                            <i class="bi bi-clock"></i> Hours Worked
+                        </label>
+                        <input asp-for="HoursWorked" class="form-control form-control-lg"
+                               placeholder="Enter hours worked" step="0.01" />
+                        <span asp-validation-for="HoursWorked" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="HourlyRate" class="form-label">
+                            <i class="bi bi-currency-dollar"></i> Hourly Rate (ZAR)
+                        </label>
+                        <input asp-for="HourlyRate" class="form-control form-control-lg"
+                               placeholder="Enter hourly rate" step="0.01" />
+                        <span asp-validation-for="HourlyRate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Total Amount</label>
+                        <div class="alert alert-info">
+                            <h4 class="mb-0" id="totalAmount">R 0.00</h4>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="AdditionalNotes" class="form-label">
+                            <i class="bi bi-pencil"></i> Additional Notes
+                        </label>
+                        <textarea asp-for="AdditionalNotes" class="form-control" rows="4"
+                                  placeholder="Add any additional information about your claim..."></textarea>
+                        <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="SupportingDocument" class="form-label">
+                            <i class="bi bi-paperclip"></i> Supporting Document
+                        </label>
+                        <input asp-for="SupportingDocument" type="file" class="form-control"
+                               accept=".pdf,.docx,.xlsx,.jpg,.png" id="fileInput" />
+                        <div class="form-text">
+                            <i class="bi bi-info-circle"></i>
+                            Allowed formats: PDF, DOCX, XLSX, JPG, PNG (Max 5MB)
+                        </div>
+                        <div id="fileInfo" class="mt-2"></div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-send"></i> Submit Claim
+                        </button>
+                        <a href="/Claims/MyClaims" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+        // Calculate total amount
+        function calculateTotal() {
+            const hours = parseFloat(document.getElementById('HoursWorked').value) || 0;
+            const rate = parseFloat(document.getElementById('HourlyRate').value) || 0;
+            const total = hours * rate;
+            document.getElementById('totalAmount').textContent = 'R ' + total.toFixed(2);
+        }
+
+        document.getElementById('HoursWorked').addEventListener('input', calculateTotal);
+        document.getElementById('HourlyRate').addEventListener('input', calculateTotal);
+
+        // File upload preview
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const fileInfo = document.getElementById('fileInfo');
+
+            if (file) {
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                fileInfo.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="bi bi-file-earmark-check"></i>
+                        <strong>${file.name}</strong> (${fileSize} MB)
+                    </div>
+                `;
+            } else {
+                fileInfo.innerHTML = '';
+            }
+        });
+
+        // Form validation
+        document.getElementById('claimForm').addEventListener('submit', function(e) {
+            const hours = parseFloat(document.getElementById('HoursWorked').value);
+            const rate = parseFloat(document.getElementById('HourlyRate').value);
+
+            if (isNaN(hours) || hours <= 0) {
+                e.preventDefault();
+                alert('Please enter valid hours worked');
+                return false;
+            }
+
+            if (isNaN(rate) || rate <= 0) {
+                e.preventDefault();
+                alert('Please enter valid hourly rate');
+                return false;
+            }
+        });
+</script>
+}
+
